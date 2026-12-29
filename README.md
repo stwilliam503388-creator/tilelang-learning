@@ -44,6 +44,8 @@
 │   └── 07-SplitK跨核规约.md
 └── examples/          # 可运行示例：最小入门 + 官方示例 + 配套测试
     ├── lab01.py       # 最小 Cube GEMM（单 block 单 tile，第一课）
+    ├── lab02.py       # 最小向量加（Vector 核 SIMT，第二课）
+    ├── lab03.py       # GEMM+ReLU 融合（Cube↔Vector 直连，第三课）
     ├── example_*.py   # 官方原始源码（vecadd/gemm/rmsnorm/fp8/splitk）
     └── test_*.py      # 官方配套测试（每个 example 一个）
 ```
@@ -69,10 +71,12 @@ import tilelang
 import tilelang.ascend.language as T
 ```
 
-最小入门（第一课，单 block 单 tile GEMM，打印 "Lab01 passed"）：
+最小入门（三课递进，分别打印 "Lab01/02/03 passed"）：
 
 ```bash
-python examples/lab01.py
+python examples/lab01.py   # Cube GEMM
+python examples/lab02.py   # Vector 向量加（SIMT）
+python examples/lab03.py   # GEMM+ReLU 融合（Cube↔Vector 直连）
 ```
 
 跑官方示例（验证正确性 + 报告性能）：
@@ -96,7 +100,7 @@ python -m pytest examples/test_gemm.py -q
 
 按 docs/ 编号顺序学习，每篇末尾有 ✅ 验证标准。
 
-- 主线（第一次学必读）：01 环境 → `lab01.py` 最小 GEMM → 04 GEMM
+- 主线（第一次学必读）：01 环境 → lab01 Cube GEMM → lab02 Vector 向量加 → lab03 GEMM+ReLU 融合 → 04 GEMM
 - 进阶（有需要再看）：02 向量加、03 编程模型核心、05 RMSNorm 归约、06 FP8 量化、07 Split-K
 
 ## 官方来源
